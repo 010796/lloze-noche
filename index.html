@@ -3,64 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mapa estelar · 2 de julio de 1996</title>
-  <meta name="description" content="Mapa estelar interactivo: 2 de julio de 1996 · 21:00 h · Ciudad de México" />
-  <link rel="stylesheet" href="style.css" />
+  <title>Space within space, night within night</title>
+  <style>
+    :root{--bg:#05060a;--gold:#d6b56d;--text:#f3eee2;--muted:#bfb5a0}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#11172b 0%,#05060a 42%,#000 100%);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 0.7px,transparent 0.7px),radial-gradient(#d6b56d 0.8px,transparent 0.8px);background-size:70px 70px,120px 120px;background-position:0 0,30px 50px;opacity:.32;animation:drift 40s linear infinite}@keyframes drift{to{transform:translateY(-80px)}}main{position:relative;z-index:1;width:min(980px,92vw);margin:0 auto;padding:42px 0 70px;text-align:center}.intro{min-height:100vh;display:grid;place-items:center}.intro-inner{animation:fadeIn 2.2s ease forwards}.phrase{font-size:clamp(2.1rem,6vw,5rem);line-height:1.05;color:var(--gold);letter-spacing:.02em;text-shadow:0 0 30px rgba(214,181,109,.18)}.sub{margin-top:22px;color:var(--muted);font-size:clamp(.95rem,2.2vw,1.2rem);letter-spacing:.18em;text-transform:uppercase}.enter{margin-top:34px;border:1px solid rgba(214,181,109,.55);background:rgba(214,181,109,.08);color:var(--gold);padding:13px 26px;border-radius:999px;font-size:1rem;cursor:pointer}.section{padding:40px 0}.map{width:min(760px,100%);border-radius:28px;box-shadow:0 0 80px rgba(214,181,109,.16);border:1px solid rgba(214,181,109,.25)}.meta{margin-top:26px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.9rem}.poem{margin:50px auto 0;width:min(760px,100%);text-align:left;background:rgba(255,255,255,.035);border:1px solid rgba(214,181,109,.18);border-radius:24px;padding:30px}.poem h1{text-align:center;color:var(--gold);font-size:1.25rem;letter-spacing:.08em}.poem h2{text-align:center;color:var(--muted);font-size:1rem;font-weight:400;font-style:italic;margin-bottom:25px}.poem p{white-space:pre-line;line-height:1.62;font-size:clamp(.98rem,2vw,1.12rem)}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid rgba(214,181,109,.5);color:var(--gold);padding:12px 18px;border-radius:999px;text-decoration:none;background:rgba(0,0,0,.18)}@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  </style>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
-  <main class="wrap">
-    <section class="hero">
-      <p class="eyebrow">2 de julio de 1996 · 21:00 h · Ciudad de México</p>
-      <h1>«Elogio de la fugacidad»</h1>
-      <p class="subtitle">Space within space, night within night.</p>
-      <div class="actions">
-        <button id="enterBtn" class="btn primary">Begin</button>
-        <button id="animateBtn" class="btn">Explore</button>
-        <button id="poemBtn" class="btn">Read</button>
-      </div>
-    </section>
-
-    <section class="poster-card" aria-label="Mapa estelar interactivo">
-      <div class="image-shell" id="imageShell">
-        <img id="poster" src="mapa-estelar.png" alt="Mapa estelar del 2 de julio de 1996 a las 21:00 h en Ciudad de México" />
-        <div class="glow" aria-hidden="true"></div>
-      </div>
-      <p class="hint">Touch the image to enter the sky.</p>
-    </section>
-
-    <section class="phrase-card" aria-label="Frase poética">
-      <p>Space within space,<br>night within night.</p>
-    </section>
-  </main>
-
-  <dialog id="poemDialog">
-    <button class="close" id="closePoem" aria-label="Cerrar">×</button>
-    <h2>«Elogio de la fugacidad»</h2>
-    <p class="author">José Emilio Pacheco</p>
-    <div class="poem">
-      <p>Triste que todo pase…<br>
-      Pero también qué dicha este gran cambio perpetuo.<br>
-      Si pudiéramos<br>
-      Detener el instante<br>
-      Todo sería mucho más terrible.</p>
-      <p>¿Pueden imaginar a Fausto de 1844, digamos,<br>
-      Que hubiera congelado el tiempo en un momento preciso?<br>
-      En él hasta la más libre de las mujeres<br>
-      Viviría prisionera de sus quince hijos<br>
-      (Sin contar a los muertos antes de un año),<br>
-      Las horas infinitas ante el fogón, la costura,<br>
-      Los cien mil platos sucios, la ropa inmunda<br>
-      —Y todo lo demás, sin luz eléctrica y sin agua corriente.<br>
-      Cuerpos sólo dolor, ignorantes de la anestesia,<br>
-      Que olían muy mal y rara vez se bañaban.</p>
-      <p>Y aún después de todo esto, como perfectos imbéciles,<br>
-      Nos atrevemos a decir irredentos:<br>
-      «Qué gran tristeza la fugacidad,<br>
-      ¿Por qué tenemos que pasar como nubes?»</p>
+<div class="stars"></div>
+<main>
+  <section class="intro" id="inicio">
+    <div class="intro-inner">
+      <div class="phrase">Space within space,<br>night within night.</div>
+      <div class="sub">2 de julio de 1996 · 21:00 h · Ciudad de México</div>
+      <button class="enter" onclick="document.getElementById('mapa').scrollIntoView({behavior:'smooth'})">Enter</button>
     </div>
-  </dialog>
-
-  <script src="script.js"></script>
+  </section>
+  <section class="section" id="mapa">
+    <img class="map" src="mapa-estelar.png" alt="Mapa estelar del 2 de julio de 1996 a las 21:00 h en Ciudad de México">
+    <div class="meta">2 de julio de 1996 · 21:00 h · Ciudad de México, México</div>
+    <div class="actions">
+      <a class="btn" href="https://stellarium-web.org/" target="_blank" rel="noopener">Explore the sky</a>
+      <a class="btn" href="#poema">Read the poem</a>
+    </div>
+  </section>
+  <section class="poem" id="poema">
+    <h1>«ELOGIO DE LA FUGACIDAD»</h1>
+    <h2>José Emilio Pacheco</h2>
+    <p>Triste que todo pase…
+Pero también qué dicha este gran cambio perpetuo.
+Si pudiéramos
+Detener el instante
+Todo sería mucho más terrible.
+¿Pueden imaginar a Fausto de 1844, digamos,
+Que hubiera congelado el tiempo en un momento preciso?
+En él hasta la más libre de las mujeres
+Viviría prisionera de sus quince hijos
+(Sin contar a los muertos antes de un año),
+Las horas infinitas ante el fogón, la costura,
+Los cien mil platos sucios, la ropa inmunda
+—Y todo lo demás, sin luz eléctrica y sin agua corriente.
+Cuerpos sólo dolor, ignorantes de la anestesia,
+Que olían muy mal y rara vez se bañaban.
+Y aún después de todo esto, como perfectos imbéciles,
+Nos atrevemos a decir irredentos:
+«Qué gran tristeza la fugacidad,
+¿Por qué tenemos que pasar como nubes?»</p>
+  </section>
+</main>
 </body>
 </html>
